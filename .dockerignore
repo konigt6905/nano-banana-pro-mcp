@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+output
+input
+*.log
+.git
+.gitignore
+README.md

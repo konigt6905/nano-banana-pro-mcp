@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  nano-banana-pro-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nano-banana-pro-mcp
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - OUTPUT_DIR=/output
+    volumes:
+      # Mount output directory to access generated images on host
+      - ./output:/output
+      # Optional: Mount input directory for editing existing images
+      - ./input:/input:ro
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
