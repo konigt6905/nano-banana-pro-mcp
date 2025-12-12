@@ -35,10 +35,17 @@ function ensureOutputDir(): void {
   }
 }
 
-// Generate unique filename
-function generateFilename(prefix: string = "image"): string {
+// Generate unique filename with correct extension based on mime type
+function generateFilename(prefix: string = "image", mimeType: string = "image/png"): string {
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
-  return `${prefix}-${timestamp}.png`;
+  const extensionMap: Record<string, string> = {
+    "image/png": ".png",
+    "image/jpeg": ".jpg",
+    "image/gif": ".gif",
+    "image/webp": ".webp",
+  };
+  const ext = extensionMap[mimeType] || ".jpg"; // Default to .jpg since Gemini often returns JPEG
+  return `${prefix}-${timestamp}${ext}`;
 }
 
 // Save image from base64
@@ -81,7 +88,9 @@ function processResponse(response: any): { imagePath: string | null; text: strin
       if (part.text) {
         resultText += part.text + "\n";
       } else if (part.inlineData) {
-        const filename = generateFilename("generated");
+        // Use the actual MIME type from Gemini's response for correct file extension
+        const mimeType = part.inlineData.mimeType || "image/jpeg";
+        const filename = generateFilename("generated", mimeType);
         imagePath = saveImage(part.inlineData.data, filename);
         lastGeneratedImagePath = imagePath;
       }

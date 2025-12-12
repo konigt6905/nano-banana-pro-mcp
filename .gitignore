@@ -10,8 +10,6 @@ dist/
 .env.*.local
 
 # Generated images (can be large)
-output/
-input/
 
 # IDE and editor files
 .idea/
